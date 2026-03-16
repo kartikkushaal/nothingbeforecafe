@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nothing Before Coffee — Gachibowli, Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso:   #1A0F0A;
+    --roast:      #2E1B0E;
+    --brew:       #5C3317;
+    --caramel:    #A0622A;
+    --latte:      #C9956A;
+    --cream:      #F5EDDF;
+    --milk:       #FAF6EE;
+    --white:      #FFFFFF;
+    --mist:       #E8DFD0;
+    --fog:        #B5A898;
+    --steam:      #7A6E65;
+    --accent:     #D4621A;
+    --accent-dim: rgba(212,98,26,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--milk);
+    color: var(--espresso);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5rem;
+    background: rgba(250,246,238,0.93);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--mist);
+  }
+  .nav-logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+  .nav-logo-top {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 2px;
+  }
+  .nav-logo-main {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--espresso);
+    letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--steam); text-decoration: none; transition: color 0.2s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-pill {
+    background: var(--espresso); color: var(--cream);
+    padding: 0.55rem 1.5rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-pill:hover { background: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 74px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    background: var(--espresso);
+    position: relative; overflow: hidden;
+  }
+  /* big decorative N */
+  .hero-left::before {
+    content: 'N';
+    position: absolute; right: -3rem; bottom: -4rem;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26rem; font-weight: 700;
+    color: rgba(255,255,255,0.03);
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--latte); margin-bottom: 1.6rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .hero-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(3rem, 6.5vw, 5.5rem);
+    font-weight: 700; line-height: 1.06;
+    color: var(--cream);
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero-title .italic { font-style: italic; color: var(--latte); }
+  .hero-rule { width: 48px; height: 2px; background: var(--accent); margin: 2rem 0; animation: fadeUp 0.9s 0.2s ease both; }
+  .hero-sub {
+    font-size: 1rem; color: var(--fog); line-height: 1.8; max-width: 380px;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+  .btn-cream {
+    background: var(--cream); color: var(--espresso);
+    padding: 0.85rem 2rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.07em;
+    text-decoration: none; transition: all 0.22s; border: none; cursor: pointer;
+  }
+  .btn-cream:hover { background: var(--accent); color: var(--white); }
+  .btn-ghost {
+    background: transparent; color: var(--fog);
+    padding: 0.85rem 2rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 400; letter-spacing: 0.07em;
+    text-decoration: none; transition: all 0.22s;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .btn-ghost:hover { border-color: var(--latte); color: var(--latte); }
+  .hero-numbers {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08);
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+  .hn-val {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 2rem; font-weight: 700; color: var(--cream); line-height: 1;
+  }
+  .hn-val sup { font-size: 0.9rem; color: var(--accent); }
+  .hn-key {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--steam); margin-top: 6px;
+  }
+
+  /* hero right */
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-right img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.82) saturate(0.8);
+    transition: transform 8s ease;
+  }
+  .hero-right:hover img { transform: scale(1.04); }
+  .hero-float-card {
+    position: absolute; bottom: 2.5rem; right: 2.5rem;
+    background: var(--milk); padding: 1.2rem 1.6rem;
+    border-radius: 12px; min-width: 180px;
+    box-shadow: 0 4px 24px rgba(26,15,10,0.18);
+  }
+  .hfc-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.4rem;
+  }
+  .hfc-val {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.05rem; font-weight: 700; color: var(--espresso);
+  }
+  .hfc-sub { font-size: 0.72rem; color: var(--fog); margin-top: 3px; }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap { background: var(--espresso); overflow: hidden; padding: 0.85rem 0; }
+  .marquee-track {
+    display: flex; width: max-content;
+    animation: ticker 26s linear infinite;
+    align-items: center;
+  }
+  .marquee-item {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic; font-size: 1rem; color: var(--fog);
+    white-space: nowrap; padding: 0 2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .marquee-sep { color: var(--accent); font-style: normal; font-size: 0.7rem; }
+
+  /* ─── SECTION COMMONS ─── */
+  .sec-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .sec-tag::before { content: ''; width: 20px; height: 1.5px; background: var(--accent); flex-shrink: 0; }
+  .sec-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; line-height: 1.05;
+    color: var(--espresso);
+  }
+  .sec-title em { font-style: italic; color: var(--caramel); }
+
+  /* ─── ABOUT ─── */
+  .about-section {
+    padding: 8rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center;
+    background: var(--white);
+  }
+  .about-visual { position: relative; }
+  .about-img-main {
+    width: 100%; height: 540px; object-fit: cover;
+    border-radius: 4px;
+    filter: brightness(0.88) saturate(0.85);
+  }
+  .about-count-card {
+    position: absolute; bottom: -1.5rem; left: -1.5rem;
+    background: var(--espresso); color: var(--cream);
+    padding: 1.4rem 1.8rem; border-radius: 8px;
+  }
+  .acc-n {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 3rem; font-weight: 700; color: var(--latte); line-height: 1;
+  }
+  .acc-l {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--fog); margin-top: 6px;
+  }
+  .about-rating-badge {
+    position: absolute; top: 1.5rem; right: -1.5rem;
+    background: var(--accent); color: var(--white);
+    padding: 1rem 1.2rem; border-radius: 8px; text-align: center;
+  }
+  .arb-n { font-family: 'Libre Baskerville', serif; font-size: 1.6rem; font-weight: 700; color: var(--white); line-height: 1; }
+  .arb-l { font-family: 'Space Mono', monospace; font-size: 0.52rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-top: 4px; }
+  .about-text p { font-size: 0.97rem; color: var(--steam); line-height: 1.9; margin-bottom: 1.2rem; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    margin-top: 2.5rem; border: 1px solid var(--mist);
+    border-radius: 8px; overflow: hidden;
+  }
+  .ag-cell {
+    padding: 1.2rem; background: var(--milk);
+    border-right: 1px solid var(--mist); border-bottom: 1px solid var(--mist);
+    transition: background 0.2s;
+  }
+  .ag-cell:hover { background: var(--cream); }
+  .ag-icon { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .ag-title { font-size: 0.85rem; font-weight: 500; color: var(--espresso); margin-bottom: 0.25rem; }
+  .ag-desc { font-size: 0.78rem; color: var(--fog); line-height: 1.6; }
+
+  /* ─── MENU ─── */
+  .menu-section { padding: 8rem 5rem; background: var(--cream); }
+  .menu-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+  .menu-tagline { font-size: 0.9rem; color: var(--steam); max-width: 320px; line-height: 1.7; font-style: italic; }
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--mist); border-radius: 8px; overflow: hidden; }
+  .menu-card { background: var(--milk); overflow: hidden; transition: background 0.25s; }
+  .menu-card:hover { background: var(--white); }
+  .mc-img { width: 100%; height: 200px; object-fit: cover; filter: brightness(0.88) saturate(0.85); transition: filter 0.4s, transform 0.5s; }
+  .menu-card:hover .mc-img { filter: brightness(1) saturate(1); transform: scale(1.04); }
+  .mc-body { padding: 1.3rem 1.5rem 1.6rem; }
+  .mc-cat {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .mc-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--espresso); margin-bottom: 0.4rem;
+  }
+  .mc-desc { font-size: 0.82rem; color: var(--steam); line-height: 1.65; }
+  .mc-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--mist);
+  }
+  .mc-price { font-family: 'Libre Baskerville', serif; font-size: 1.15rem; font-weight: 700; color: var(--caramel); }
+  .mc-badge {
+    font-family: 'Space Mono', monospace;
+    background: var(--espresso); color: var(--cream);
+    font-size: 0.52rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.28rem 0.7rem; border-radius: 100px;
+  }
+  .mc-badge.warm { background: var(--accent); }
+  .menu-cta { text-align: center; margin-top: 3rem; }
+
+  /* ─── SIGNATURE FEATURE ─── */
+  .feature-section {
+    background: var(--espresso);
+    padding: 7rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .feature-section::before {
+    content: 'AFFOGATO';
+    position: absolute; right: -1rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 11rem; font-weight: 700; letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.025); line-height: 1; pointer-events: none;
+    white-space: nowrap;
+  }
+  .feature-img {
+    width: 100%; height: 480px; object-fit: cover;
+    border-radius: 8px; filter: brightness(0.85) saturate(0.8);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .feature-section .sec-tag { color: var(--latte); }
+  .feature-section .sec-tag::before { background: var(--latte); }
+  .feature-section .sec-title { color: var(--cream); }
+  .feature-section .sec-title em { color: var(--latte); }
+  .feature-desc { font-size: 0.97rem; color: var(--fog); line-height: 1.9; margin-top: 1.2rem; }
+  .feature-quote {
+    margin-top: 2rem; padding: 1.4rem 1.6rem;
+    border-left: 3px solid var(--accent);
+    background: rgba(255,255,255,0.04);
+    border-radius: 0 6px 6px 0;
+  }
+  .fq-text {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic; font-size: 1rem; color: var(--latte); line-height: 1.7;
+  }
+  .fq-attr {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--steam); margin-top: 0.6rem;
+  }
+  .feature-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .ftag {
+    padding: 0.4rem 1rem; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.72rem; color: var(--fog); letter-spacing: 0.08em;
+  }
+  .ftag.hot { border-color: rgba(212,98,26,0.45); color: var(--latte); background: rgba(212,98,26,0.1); }
+
+  /* ─── GALLERY ─── */
+  .gallery-section { padding: 8rem 5rem; background: var(--white); }
+  .gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .gallery-sub { font-size: 0.88rem; color: var(--steam); max-width: 300px; line-height: 1.7; text-align: right; }
+  .gallery-bento {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 260px 260px;
+    gap: 10px;
+  }
+  .gallery-bento img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; filter: saturate(0.8) brightness(0.88); transition: filter 0.35s, transform 0.4s; }
+  .gallery-bento img:hover { filter: saturate(1.05) brightness(1); transform: scale(1.02); }
+  .gallery-bento .g-tall { grid-row: span 2; }
+
+  /* ─── AMBIENCE STRIP ─── */
+  .ambience-strip {
+    padding: 5rem;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    background: var(--cream);
+    border-top: 1px solid var(--mist); border-bottom: 1px solid var(--mist);
+  }
+  .amb-cell {
+    padding: 2rem 2.5rem;
+    border-right: 1px solid var(--mist);
+    text-align: center; transition: background 0.25s;
+  }
+  .amb-cell:last-child { border-right: none; }
+  .amb-cell:hover { background: var(--mist); }
+  .amb-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .amb-title { font-family: 'Libre Baskerville', serif; font-size: 1rem; font-weight: 700; color: var(--espresso); margin-bottom: 0.4rem; }
+  .amb-desc { font-size: 0.78rem; color: var(--steam); line-height: 1.6; }
+
+  /* ─── REVIEWS ─── */
+  .reviews-section { padding: 8rem 5rem; background: var(--milk); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--mist); border-radius: 8px; overflow: hidden; margin-top: 3rem; }
+  .review-card { background: var(--white); padding: 2rem 1.8rem; transition: background 0.2s; }
+  .review-card:hover { background: var(--cream); }
+  .rc-stars { color: var(--caramel); font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .rc-text { font-size: 0.9rem; color: var(--steam); line-height: 1.8; font-style: italic; }
+  .rc-text::before { content: '\201C'; color: var(--accent); font-size: 1.4rem; font-style: normal; font-family: 'Libre Baskerville', serif; }
+  .rc-author {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--fog); margin-top: 1.2rem;
+    padding-top: 1rem; border-top: 1px solid var(--mist);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    padding: 8rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+    background: var(--white);
+  }
+  .contact-row {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.5rem 0; border-bottom: 1px solid var(--mist);
+  }
+  .cr-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--accent-dim);
+    border: 1px solid rgba(212,98,26,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  .cr-label { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .cr-val { font-size: 0.93rem; color: var(--espresso); line-height: 1.6; }
+  .cr-val a { color: var(--accent); text-decoration: none; }
+  .cr-val small { color: var(--fog); font-size: 0.78rem; }
+  .contact-map iframe { width: 100%; height: 360px; border: none; border-radius: 10px; filter: saturate(0.7) brightness(0.9); }
+  .order-row { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+  .ob-pill {
+    padding: 0.65rem 1.5rem; border-radius: 100px;
+    font-size: 0.76rem; font-weight: 500; letter-spacing: 0.06em;
+    text-decoration: none; transition: all 0.22s;
+    border: 1px solid var(--mist); color: var(--brew);
+    background: var(--milk);
+  }
+  .ob-pill:hover { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--espresso);
+    padding: 3rem 5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: 4px; }
+  .footer-name { font-family: 'Libre Baskerville', serif; font-size: 1.1rem; font-weight: 700; color: var(--cream); }
+  .footer-tagline { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--steam); }
+  .footer-copy { font-size: 0.72rem; color: var(--steam); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.72rem; color: var(--steam); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--latte); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 960px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 1.5rem; }
+    .hero-right { height: 280px; }
+    .about-section, .feature-section, .contact-section { grid-template-columns: 1fr; gap: 3rem; }
+    .about-section, .menu-section, .feature-section, .gallery-section, .reviews-section, .contact-section { padding: 4rem 1.5rem; }
+    .ambience-strip { grid-template-columns: 1fr 1fr; padding: 3rem 1.5rem; }
+    .amb-cell { border-right: none; border-bottom: 1px solid var(--mist); }
+    .menu-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .gallery-bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-bento .g-tall { grid-row: span 1; height: 200px; }
+    .gallery-bento img { height: 200px; }
+    .about-img-main { height: 320px; }
+    .feature-img { height: 300px; }
+    .hero-numbers { gap: 1.5rem; }
+    .menu-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .gallery-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .gallery-sub { text-align: left; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">
+    <span class="nav-logo-top">NBC · Since 2015</span>
+    <span class="nav-logo-main">Nothing Before Coffee</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#signature">Signature</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="nav-pill" href="#visit">Find Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Gachibowli · Hyderabad · 108 outlets across India</div>
+    <h1 class="hero-title">
+      Nothing<br>
+      <span class="italic">Before</span><br>
+      Coffee.
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Because every good thing starts with a great cup. Specialty brews, artisan bakes and cozy corners — your daily ritual, perfected.</p>
+    <div class="hero-actions">
+      <a class="btn-cream" href="#menu">Explore Menu</a>
+      <a class="btn-ghost" href="#signature">Our Signature ↓</a>
+    </div>
+    <div class="hero-numbers">
+      <div>
+        <div class="hn-val">4.5<sup>★</sup></div>
+        <div class="hn-key">Avg Rating</div>
+      </div>
+      <div>
+        <div class="hn-val">1,000<sup>+</sup></div>
+        <div class="hn-key">Reviews</div>
+      </div>
+      <div>
+        <div class="hn-val">108</div>
+        <div class="hn-key">Outlets India</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=85" alt="Nothing Before Coffee ambience">
+    <div class="hero-float-card">
+      <div class="hfc-label">Open Today</div>
+      <div class="hfc-val">8 AM – 11 PM</div>
+      <div class="hfc-sub">7 days a week · Gachibowli</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Affogato <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Hazelnut Cappuccino <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Tandoori Maggi <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Icy Blue <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Brownie with Ice Cream <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Korean Buns <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Nutella Shake <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Peri Peri Chicken Pizza <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Irish Coffee <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Blackcurrant Shake <span class="marquee-sep">✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Affogato <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Hazelnut Cappuccino <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Tandoori Maggi <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Icy Blue <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Brownie with Ice Cream <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Korean Buns <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Nutella Shake <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Peri Peri Chicken Pizza <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Irish Coffee <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Blackcurrant Shake <span class="marquee-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=80" alt="NBC cafe interior">
+    <div class="about-count-card">
+      <div class="acc-n">108</div>
+      <div class="acc-l">Outlets Across India</div>
+    </div>
+    <div class="about-rating-badge">
+      <div class="arb-n">4.5★</div>
+      <div class="arb-l">Justdial Rating</div>
+    </div>
+  </div>
+  <div>
+    <div class="sec-tag">Our Story</div>
+    <h2 class="sec-title">Brewing <em>Stories</em><br>One Cup at a Time</h2>
+    <div style="width:36px;height:1.5px;background:var(--accent);margin:1.5rem 0;"></div>
+    <p>Nothing Before Coffee started with one belief — that the day doesn't truly begin until you've had your first great cup. From its first outlet to 108 locations across India, NBC has stayed true to that promise.</p>
+    <p>Our Gachibowli outpost, nestled inside Kapil Kavuri Hub at Nanakramguda, has become the go-to haunt for the Financial District's working crowd — a place for quick coffee breaks, casual meetings, and long conversations over a great Affogato.</p>
+    <div class="about-grid">
+      <div class="ag-cell">
+        <div class="ag-icon">☕</div>
+        <div class="ag-title">Specialty Coffee</div>
+        <div class="ag-desc">A wide range of hot and cold coffee, from classic espresso to signature hazelnut cappuccinos.</div>
+      </div>
+      <div class="ag-cell">
+        <div class="ag-icon">🧁</div>
+        <div class="ag-title">Fresh Bakes</div>
+        <div class="ag-desc">Cookies, brownies, biscuits and more — baked fresh and paired perfectly with your brew.</div>
+      </div>
+      <div class="ag-cell">
+        <div class="ag-icon">⚡</div>
+        <div class="ag-title">Quick Service</div>
+        <div class="ag-desc">Your order, every time, fast and consistent. Just the way you like it.</div>
+      </div>
+      <div class="ag-cell">
+        <div class="ag-icon">💼</div>
+        <div class="ag-title">Work-Friendly</div>
+        <div class="ag-desc">Calm ambience, Wi-Fi, and ample seating — the perfect office-break cafe.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="sec-tag">Kitchen & Bar</div>
+      <h2 class="sec-title">The Menu</h2>
+    </div>
+    <p class="menu-tagline">"Food and beverages consistent and reasonably priced. It's more about the relaxing atmosphere and convenience."</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img class="mc-img" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=700&q=80" alt="Affogato">
+      <div class="mc-body">
+        <div class="mc-cat">Signature</div>
+        <div class="mc-name">Affogato</div>
+        <div class="mc-desc">A scoop of vanilla ice cream drowned in a hot shot of espresso. NBC's most iconic drink — the one that started it all.</div>
+        <div class="mc-footer">
+          <div class="mc-price">₹99</div>
+          <div class="mc-badge warm">Must Try</div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="mc-img" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700&q=80" alt="Hazelnut Cappuccino">
+      <div class="mc-body">
+        <div class="mc-cat">Hot Coffee</div>
+        <div class="mc-name">Hazelnut Cappuccino</div>
+        <div class="mc-desc">Rich espresso with velvety steamed milk and a hint of hazelnut sweetness. Also available as an iced version.</div>
+        <div class="mc-footer">
+          <div class="mc-price">from ₹119</div>
+          <div class="mc-badge">Fan Fave</div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="mc-img" src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=700&q=80" alt="Icy Blue">
+      <div class="mc-body">
+        <div class="mc-cat">Cold Drinks</div>
+        <div class="mc-name">Icy Blue</div>
+        <div class="mc-desc">Refreshing and mildly sweet — blue curaçao and lemon juice blended over crushed ice. Cool, vibrant, addictive.</div>
+        <div class="mc-footer">
+          <div class="mc-price">₹129</div>
+          <div class="mc-badge">Trending</div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="mc-img" src="https://images.unsplash.com/photo-1588778272105-1f37a79e6899?w=700&q=80" alt="Brownie with Ice Cream">
+      <div class="mc-body">
+        <div class="mc-cat">Desserts</div>
+        <div class="mc-name">Brownie with Ice Cream</div>
+        <div class="mc-desc">Warm dark chocolate brownie, a classic crumble, topped with a generous scoop of vanilla ice cream.</div>
+        <div class="mc-footer">
+          <div class="mc-price">₹149</div>
+          <div class="mc-badge warm">Bestseller</div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="mc-img" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=700&q=80" alt="Tandoori Maggi">
+      <div class="mc-body">
+        <div class="mc-cat">Indian Bites</div>
+        <div class="mc-name">Tandoori Maggi</div>
+        <div class="mc-desc">Smoky, fiery noodles with a tandoori-spiced twist. A crowd favourite that elevates comfort food into something special.</div>
+        <div class="mc-footer">
+          <div class="mc-price">₹109</div>
+          <div class="mc-badge">Unique</div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img class="mc-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=80" alt="Peri Peri Chicken Pizza">
+      <div class="mc-body">
+        <div class="mc-cat">Mains</div>
+        <div class="mc-name">Peri Peri Chicken Pizza</div>
+        <div class="mc-desc">Crispy base loaded with peri peri chicken, peppers and cheese. The recommended dish by dozens of returning guests.</div>
+        <div class="mc-footer">
+          <div class="mc-price">from ₹199</div>
+          <div class="mc-badge">Top Rated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="menu-cta">
+    <a class="btn-cream" href="https://www.zomato.com/hyderabad/nothing-before-coffee-gachibowli" target="_blank" style="display:inline-block;background:var(--espresso);color:var(--cream);">Full Menu on Zomato ↗</a>
+  </div>
+</section>
+
+<!-- SIGNATURE AFFOGATO FEATURE -->
+<section class="feature-section" id="signature">
+  <img class="feature-img" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900&q=80" alt="Affogato signature NBC">
+  <div>
+    <div class="sec-tag">The Signature</div>
+    <h2 class="sec-title">The <em>Affogato</em><br>That Built NBC</h2>
+    <p class="feature-desc">A single shot of hot espresso poured over vanilla ice cream — the contrast of bitter and sweet, hot and cold, in every spoonful. It's not just a dessert. At NBC, the Affogato is a philosophy.</p>
+    <div class="feature-quote">
+      <div class="fq-text">The Affogato is their signature dish and it never disappoints. Nothing Before Coffee never fails to satisfy my cravings.</div>
+      <div class="fq-attr">— A regular guest on Magicpin</div>
+    </div>
+    <div class="feature-tags">
+      <span class="ftag hot">Signature Drink</span>
+      <span class="ftag hot">Espresso-based</span>
+      <span class="ftag">Veg Friendly</span>
+      <span class="ftag">All-day Available</span>
+      <span class="ftag">₹99 Only</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="sec-tag">The Space</div>
+      <h2 class="sec-title">A Cozy Corner<br><em>Worth Finding</em></h2>
+    </div>
+    <p class="gallery-sub">Pleasant ambience, well-maintained and ideal for casual meetings, office breaks or long coffee conversations.</p>
+  </div>
+  <div class="gallery-bento">
+    <img class="g-tall" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80" alt="NBC cafe ambience">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Coffee close-up">
+    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt="Cozy interiors">
+    <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80" alt="Food">
+    <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600&q=80" alt="Plating">
+  </div>
+</section>
+
+<!-- AMBIENCE -->
+<div class="ambience-strip">
+  <div class="amb-cell">
+    <div class="amb-icon">🌿</div>
+    <div class="amb-title">Calm Atmosphere</div>
+    <div class="amb-desc">A relaxed space ideal for unwinding after work or informal get-togethers.</div>
+  </div>
+  <div class="amb-cell">
+    <div class="amb-icon">💬</div>
+    <div class="amb-title">Polite Staff</div>
+    <div class="amb-desc">Consistently praised for warm, attentive service that makes every visit enjoyable.</div>
+  </div>
+  <div class="amb-cell">
+    <div class="amb-icon">💸</div>
+    <div class="amb-title">₹350 for Two</div>
+    <div class="amb-desc">Quality food and drinks at prices that make daily visits perfectly practical.</div>
+  </div>
+  <div class="amb-cell">
+    <div class="amb-icon">🅿️</div>
+    <div class="amb-title">Free Parking</div>
+    <div class="amb-desc">Plenty of parking at Kapil Kavuri Hub. Easy to reach from the Financial District.</div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="sec-tag">What People Say</div>
+  <h2 class="sec-title">Stories Over <em>Coffee</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <div class="rc-text">Still my go-to spot for late-night snacks during study sessions. The Affogato is their signature dish and it never disappoints. The delivery time is always on point and the food always arrives fresh.</div>
+      <div class="rc-author">Verified Guest · Magicpin</div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★★</div>
+      <div class="rc-text">A pleasant ambience — comfortable, well-maintained, and ideal for casual meetings. The staff is polite and attentive. It's more about the relaxing atmosphere and convenience, which works perfectly for office breaks.</div>
+      <div class="rc-author">Verified Guest · Google</div>
+    </div>
+    <div class="review-card">
+      <div class="rc-stars">★★★★☆</div>
+      <div class="rc-text">Visited several times as our office is in the same building. Renowned coffee company brewing delightful flavors, serving tempting food options beyond beverages. Consistent every single visit.</div>
+      <div class="rc-author">Regular Guest · Restaurant Guru</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="visit">
+  <div>
+    <div class="sec-tag">Visit Us</div>
+    <h2 class="sec-title">Come In for a <em>Cup</em></h2>
+    <p style="font-size:0.95rem;color:var(--steam);line-height:1.8;margin:1rem 0 0;">We're at the ground floor of Kapil Kavuri Hub in Nanakramguda — right in the heart of Hyderabad's Financial District.</p>
+    <div class="contact-row">
+      <div class="cr-icon">📍</div>
+      <div>
+        <div class="cr-label">Address</div>
+        <div class="cr-val">Unit No. 3, Ground Floor, Kapil Kavuri Hub<br>Sy No. 144, Nanakramguda, Serlingampally<br>Gachibowli, Hyderabad – 500032<br><small>Near Kapil Kavuri Hub · Financial District</small></div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="cr-icon">🕗</div>
+      <div>
+        <div class="cr-label">Hours</div>
+        <div class="cr-val">Monday – Sunday &nbsp;·&nbsp; 8:00 AM – 11:00 PM</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="cr-icon">⭐</div>
+      <div>
+        <div class="cr-label">Ratings</div>
+        <div class="cr-val">4.5 / 5 on Justdial (1,003 reviews)<br><small>4.6 / 5 on Restaurant Guru · 4.3 on Magicpin</small></div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="cr-icon">📱</div>
+      <div>
+        <div class="cr-label">Follow Us</div>
+        <div class="cr-val"><a href="https://www.instagram.com/nothingbeforecoffeeindia/" target="_blank">@nothingbeforecoffeeindia</a> · 46K followers<br><small>108 outlets across India</small></div>
+      </div>
+    </div>
+    <div class="order-row">
+      <a class="ob-pill" href="https://www.zomato.com/hyderabad/nothing-before-coffee-gachibowli" target="_blank">Order on Zomato</a>
+      <a class="ob-pill" href="https://www.swiggy.com" target="_blank">Order on Swiggy</a>
+      <a class="ob-pill" href="https://maps.app.goo.gl/bwgYxYhehaYvPakx7" target="_blank">Get Directions</a>
+    </div>
+  </div>
+  <div>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.2!2d78.3351142!3d17.4677485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9300596c73eb%3A0xdd7ef2da79c85a5e!2sNothing%20Before%20Coffee!5e0!3m2!1sen!2sin!4v1710600000000"
+      allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Nothing Before Coffee location map">
+    </iframe>
+    <p style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--fog);margin-top:1rem;line-height:1.8;">
+      Kapil Kavuri Hub · Nanakramguda · Gachibowli<br>
+      Ample parking available on premises
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-name">Nothing Before Coffee</div>
+    <div class="footer-tagline">Brewing Stories · India · 108 Outlets</div>
+  </div>
+  <div class="footer-copy">© 2025 Nothing Before Coffee · Gachibowli, Hyderabad. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="https://www.zomato.com/hyderabad/nothing-before-coffee-gachibowli" target="_blank">Zomato</a>
+    <a href="https://www.instagram.com/nothingbeforecoffeeindia/" target="_blank">Instagram</a>
+    <a href="https://maps.app.goo.gl/bwgYxYhehaYvPakx7" target="_blank">Maps</a>
+  </div>
+</footer>
+
+</body>
+</html>
